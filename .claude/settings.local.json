@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude plugin *)",
+      "WebSearch",
+      "WebFetch(domain:www.talapparel.com)",
+      "WebFetch(domain:texgarmentzone.com)",
+      "Bash(scripts/start-server.sh --project-dir /home/tanmoy/Projects/Garments)"
+    ]
+  }
+}
