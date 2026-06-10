@@ -14,6 +14,9 @@
 }
 
 :root { color-scheme: light; }
+/* Offset in-page #anchor targets so they aren't hidden under the fixed navbar. */
+html { scroll-padding-top: 5rem; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: var(--color-ivory); color: var(--color-navy); font-family: var(--font-body); }
 h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 

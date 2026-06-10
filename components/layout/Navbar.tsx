@@ -27,9 +27,10 @@ export function Navbar() {
         <nav className="hidden items-center gap-7 lg:flex">
           {NAV.map((item) => (
             <div key={item.href} className="group relative">
-              <Link href={item.href} className="text-sm font-medium text-white/85 hover:text-white">{item.label}</Link>
+              <Link href={item.href} aria-haspopup={item.children ? true : undefined}
+                className="text-sm font-medium text-white/85 hover:text-white">{item.label}</Link>
               {item.children && (
-                <div className="invisible absolute left-1/2 top-full w-60 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute left-1/2 top-full w-60 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <div className="rounded-xl border border-white/10 bg-navy-deep p-2 shadow-xl">
                     {item.children.map((c) => (
                       <Link key={c.href} href={c.href} className="block rounded-lg px-3 py-2 text-sm text-white/75 hover:bg-white/5 hover:text-gold">{c.label}</Link>

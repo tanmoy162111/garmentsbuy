@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Kicker } from "@/components/ui/Kicker";
@@ -7,12 +7,22 @@ import { BRAND } from "@/lib/content";
 
 export function HeroVideo() {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  // Move focus into the dialog on open; restore it to the trigger on close
+  // (only after it has been opened, so we don't steal focus on initial load).
+  useEffect(() => {
+    if (open) { closeRef.current?.focus(); wasOpen.current = true; }
+    else if (wasOpen.current) triggerRef.current?.focus();
+  }, [open]);
 
   return (
     <section className="relative flex min-h-[88vh] items-center overflow-hidden">
@@ -31,7 +41,7 @@ export function HeroVideo() {
         <p className="mx-auto mt-5 max-w-xl text-base text-white/80 md:text-lg">{BRAND.heroSub}</p>
         <div className="mt-8 flex items-center justify-center gap-3">
           <Button href="/contact">Start Sourcing →</Button>
-          <button onClick={() => setOpen(true)} aria-label="Watch film"
+          <button ref={triggerRef} onClick={() => setOpen(true)} aria-label="Watch film"
             className="inline-flex items-center gap-2 rounded-full border border-white/50 px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/10">
             ▶ Watch film
           </button>
@@ -42,7 +52,7 @@ export function HeroVideo() {
         <div role="dialog" aria-modal="true" aria-label="Meridian showreel"
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-5" onClick={() => setOpen(false)}>
           <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setOpen(false)} aria-label="Close"
+            <button ref={closeRef} onClick={() => setOpen(false)} aria-label="Close"
               className="absolute -top-10 right-0 text-2xl text-white/80 hover:text-white">✕</button>
             <div className="aspect-video w-full overflow-hidden rounded-xl bg-navy-deep">
               <video className="h-full w-full" controls autoPlay playsInline poster="/images/hero-poster.svg">
