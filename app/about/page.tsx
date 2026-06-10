@@ -24,7 +24,7 @@ export default function About() {
       <section id="story" className="bg-ivory py-20">
         <Container>
           <SectionHeading kicker="Our Story" heading="From a Dhaka desk to 30+ markets" />
-          <p className="mt-4 max-w-3xl text-lg text-muted">What began as one merchandiser's promise — honest, transparent sourcing — is today a buying house trusted by brands on five continents. Our founder's principle still governs every order: tell the truth, inspect everything, deliver on time.</p>
+          <p className="mt-4 max-w-3xl text-lg text-muted">What began as one merchandiser&apos;s promise — honest, transparent sourcing — is today a buying house trusted by brands on five continents. Our founder&apos;s principle still governs every order: tell the truth, inspect everything, deliver on time.</p>
         </Container>
       </section>
       <section id="newsroom" className="bg-white py-20">

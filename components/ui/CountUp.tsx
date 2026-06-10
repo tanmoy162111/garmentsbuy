@@ -7,8 +7,9 @@ export function CountUp({ value, suffix = "" }: { value: number; suffix?: string
   const started = useRef(false);
 
   useEffect(() => {
+    // Initial state already equals `value`, so reduced-motion users see the final number without animating.
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) { setN(value); return; }
+    if (prefersReduced) return;
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => {

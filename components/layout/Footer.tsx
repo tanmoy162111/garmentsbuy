@@ -8,7 +8,7 @@ export function Footer() {
       <Container className="grid grid-cols-2 gap-8 py-14 md:grid-cols-4 lg:grid-cols-6">
         <div className="col-span-2 md:col-span-4 lg:col-span-1">
           <div className="text-lg font-extrabold text-white">MERIDIAN<span className="text-gold">.</span></div>
-          <p className="mt-3 text-sm text-white/60">Sourcing the world's wardrobe from Bangladesh.</p>
+          <p className="mt-3 text-sm text-white/60">Sourcing the world&apos;s wardrobe from Bangladesh.</p>
         </div>
         {NAV.filter((n) => n.children).map((col) => (
           <div key={col.href}>

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { NAV, BRAND } from "@/lib/content";
+import { NAV } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 
 export function Navbar() {
