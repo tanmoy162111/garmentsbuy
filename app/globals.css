@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #0f2440;
+  --color-navy-deep: #0c1d33;
+  --color-navy-ink: #0a1726;
+  --color-navy-mid: #1c3a5e;
+  --color-gold: #c9a227;
+  --color-ivory: #fbfaf8;
+  --color-sand: #f3efe7;
+  --color-muted: #56627a;
+  --font-display: var(--font-display), "Inter", system-ui, sans-serif;
+  --font-body: var(--font-body), "Inter", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+:root { color-scheme: light; }
+body { background: var(--color-ivory); color: var(--color-navy); font-family: var(--font-body); }
+h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 28s linear infinite; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
 }
