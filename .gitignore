@@ -42,3 +42,8 @@ next-env.d.ts
 
 # local scratch / brainstorm files
 .superpowers/
+
+# design tooling (taste-skill + impeccable), installed locally
+/.agents/
+/.claude/skills/
+/skills-lock.json

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Play, X } from "@phosphor-icons/react/dist/ssr";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Kicker } from "@/components/ui/Kicker";
@@ -40,10 +41,10 @@ export function HeroVideo() {
         <h1 className="mx-auto mt-4 max-w-4xl text-4xl font-extrabold leading-[1.05] text-white md:text-6xl">{BRAND.tagline}</h1>
         <p className="mx-auto mt-5 max-w-xl text-base text-white/80 md:text-lg">{BRAND.heroSub}</p>
         <div className="mt-8 flex items-center justify-center gap-3">
-          <Button href="/contact">Start Sourcing →</Button>
+          <Button href="/contact">Start Sourcing</Button>
           <button ref={triggerRef} onClick={() => setOpen(true)} aria-label="Watch film"
             className="inline-flex items-center gap-2 rounded-full border border-white/50 px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-white/10">
-            ▶ Watch film
+            <Play size={16} weight="fill" aria-hidden /> Watch film
           </button>
         </div>
       </Container>
@@ -53,7 +54,7 @@ export function HeroVideo() {
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-5" onClick={() => setOpen(false)}>
           <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
             <button ref={closeRef} onClick={() => setOpen(false)} aria-label="Close"
-              className="absolute -top-10 right-0 text-2xl text-white/80 hover:text-white">✕</button>
+              className="absolute -top-10 right-0 text-white/80 hover:text-white"><X size={26} weight="bold" /></button>
             <div className="aspect-video w-full overflow-hidden rounded-xl bg-navy-deep">
               <video className="h-full w-full" controls autoPlay playsInline poster="/images/hero-poster.svg">
                 <source src="/video/hero.mp4" type="video/mp4" />

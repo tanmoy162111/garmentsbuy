@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 type Errors = { name?: string; email?: string; message?: string };
 
@@ -66,7 +67,7 @@ export function ContactForm() {
         <textarea id="message" name="message" rows={5} className={field} />
         {errors.message && <p className="mt-1 text-sm text-red-600">{errors.message}</p>}
       </div>
-      <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-semibold text-navy transition-transform hover:-translate-y-0.5">Send inquiry →</button>
+      <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-semibold text-navy transition-transform hover:-translate-y-0.5">Send inquiry <ArrowRight size={16} weight="bold" aria-hidden /></button>
     </form>
   );
 }

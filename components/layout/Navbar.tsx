@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { List, X } from "@phosphor-icons/react/dist/ssr";
 import { NAV } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 
@@ -43,7 +44,7 @@ export function Navbar() {
         </nav>
 
         <button className="text-white lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
-          {open ? "✕" : "☰"}
+          {open ? <X size={24} weight="bold" /> : <List size={24} weight="bold" />}
         </button>
       </Container>
 
