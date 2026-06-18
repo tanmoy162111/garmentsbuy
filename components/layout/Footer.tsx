@@ -2,8 +2,12 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { NAV, FOOTER_CTA, BRAND, CONTACT } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
+import { getContent } from "@/lib/content/getContent";
 
-export function Footer() {
+export async function Footer() {
+  // CMS-editable: falls back to lib/content.ts defaults when unset.
+  const brand = await getContent("brand", BRAND);
+  const contact = await getContent("contact", CONTACT);
   return (
     <footer className="bg-navy-ink text-white/70">
       <div className="border-b border-white/10">
@@ -19,12 +23,12 @@ export function Footer() {
       </div>
       <Container className="grid grid-cols-2 gap-8 py-14 md:grid-cols-4 lg:grid-cols-6">
         <div className="col-span-2 md:col-span-4 lg:col-span-2">
-          <div className="font-display text-xl font-medium text-white">{BRAND.name}<span className="text-gold">.</span></div>
-          <p className="mt-3 max-w-xs text-sm text-white/60">{BRAND.tagline}.</p>
+          <div className="font-display text-xl font-medium text-white">{brand.name}<span className="text-gold">.</span></div>
+          <p className="mt-3 max-w-xs text-sm text-white/60">{brand.tagline}.</p>
           <address className="mt-5 space-y-1 text-sm not-italic text-white/60">
-            <p>{CONTACT.address}</p>
-            <p>{CONTACT.phone}</p>
-            <p><a href={`mailto:${CONTACT.email}`} className="hover:text-gold">{CONTACT.email}</a></p>
+            <p>{contact.address}</p>
+            <p>{contact.phone}</p>
+            <p><a href={`mailto:${contact.email}`} className="hover:text-gold">{contact.email}</a></p>
           </address>
         </div>
         {NAV.filter((n) => n.children).map((col) => (
@@ -40,7 +44,7 @@ export function Footer() {
       </Container>
       <div className="border-t border-white/10">
         <Container className="flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/50 md:flex-row">
-          <span>© 2026 {BRAND.name}. All rights reserved.</span>
+          <span>© 2026 {brand.name}. All rights reserved.</span>
           <div className="flex gap-4">
             <Link href="#" className="hover:text-gold">LinkedIn</Link>
             <Link href="#" className="hover:text-gold">Facebook</Link>
