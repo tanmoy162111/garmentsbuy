@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { List, X } from "@phosphor-icons/react/dist/ssr";
 import { NAV, BRAND } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
+import { CartButton } from "@/components/store/CartButton";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -45,6 +46,7 @@ export function Navbar() {
               )}
             </div>
           ))}
+          <CartButton tone={solid ? "dark" : "light"} />
         </nav>
 
         <button className={`lg:hidden ${solid ? "text-ink" : "text-ivory"}`} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
@@ -67,6 +69,9 @@ export function Navbar() {
                 )}
               </div>
             ))}
+            <div className="py-3">
+              <Link href="/cart" onClick={() => setOpen(false)} className="block text-base font-medium text-ink">Cart</Link>
+            </div>
           </nav>
         </div>
       )}
