@@ -8,5 +8,5 @@ test("mobile menu toggles open and shows nav links", async () => {
   const toggle = screen.getByRole("button", { name: /open menu/i });
   await user.click(toggle);
   expect(screen.getByRole("button", { name: /close menu/i })).toBeInTheDocument();
-  expect(screen.getAllByText("Capabilities").length).toBeGreaterThan(0);
+  expect(screen.getAllByText("Quality & Compliance").length).toBeGreaterThan(0);
 });

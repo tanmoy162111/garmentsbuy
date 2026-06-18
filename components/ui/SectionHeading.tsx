@@ -6,8 +6,8 @@ export function SectionHeading({ kicker, heading, subtitle, light, center }: Pro
   return (
     <div className={center ? "text-center" : ""}>
       {kicker && <Kicker>{kicker}</Kicker>}
-      <h2 className={`mt-3 text-3xl font-extrabold md:text-4xl ${light ? "text-white" : "text-navy"}`}>{heading}</h2>
-      {subtitle && <p className={`mt-3 max-w-2xl text-base ${center ? "mx-auto" : ""} ${light ? "text-white/75" : "text-muted"}`}>{subtitle}</p>}
+      <h2 className={`mt-4 text-3xl font-light leading-[1.12] md:text-5xl ${light ? "text-ivory" : "text-ink"}`}>{heading}</h2>
+      {subtitle && <p className={`mt-4 max-w-2xl text-lg leading-relaxed ${center ? "mx-auto" : ""} ${light ? "text-ivory/75" : "text-muted"}`}>{subtitle}</p>}
     </div>
   );
 }

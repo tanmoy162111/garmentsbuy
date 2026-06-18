@@ -1,9 +1,9 @@
-import { MediaTextModule } from "./MediaTextModule";
+import { FullBleedFeature } from "@/components/ui/FullBleedFeature";
 import { HOME_MODULES } from "@/lib/content";
 
 export function StoryModule() {
-  // Kicker intentionally omitted — eyebrow restraint (≤1 per 3 sections). See DESIGN.md.
-  const { kicker, ...rest } = HOME_MODULES.story;
-  void kicker;
-  return <MediaTextModule {...rest} />;
+  const { heading, body, cta, href, image } = HOME_MODULES.products;
+  return (
+    <FullBleedFeature image={image} heading={heading} body={body} cta={cta} href={href} align="left" />
+  );
 }

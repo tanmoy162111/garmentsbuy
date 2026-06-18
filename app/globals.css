@@ -1,28 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0f2440;
-  --color-navy-deep: #0c1d33;
-  --color-navy-ink: #0a1726;
-  --color-navy-mid: #1c3a5e;
-  --color-gold: #c9a227;
-  --color-ivory: #fbfaf8;
-  --color-sand: #f3efe7;
-  --color-muted: #56627a;
-  --font-display: var(--font-display), "Inter", system-ui, sans-serif;
-  --font-body: var(--font-body), "Inter", system-ui, sans-serif;
+  /* Woolberry Tex palette (from company profile deck).
+     The legacy navy/* names are retained as aliases for the deck's slate-navy
+     accent so existing components adopt the new identity without per-class edits. */
+  --color-navy: #3d5a73;       /* slate accent — deck "Why Choose" panel */
+  --color-navy-deep: #2c4358;
+  --color-navy-ink: #223647;
+  --color-navy-mid: #4a6178;
+  --color-slate: #3d5a73;
+  --color-slate-deep: #2c4358;
+  --color-taupe: #6e6055;      /* warm primary surface — deck "About" panel */
+  --color-taupe-deep: #564a40;
+  --color-gold: #9a8755;       /* muted gold — badge / hairline accents */
+  --color-ink: #2a2521;
+  --color-ivory: #f5f1ea;      /* warm soft cream (was near-white) */
+  --color-cream: #efeae1;      /* page background */
+  --color-cream-soft: #f5f1ea;
+  --color-sand: #e4ddd1;
+  --color-muted: #7a7066;
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-body), "Geist", system-ui, sans-serif;
 }
 
 :root { color-scheme: light; }
 /* Offset in-page #anchor targets so they aren't hidden under the fixed navbar. */
 html { scroll-padding-top: 5rem; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--color-ivory); color: var(--color-navy); font-family: var(--font-body); }
-h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body); }
+
+/* Serif display: let the letterforms breathe — no aggressive negative tracking. */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.005em; }
+
+::selection { background: var(--color-navy); color: var(--color-ivory); }
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .animate-marquee { animation: marquee 28s linear infinite; }
 
+/* Slow photographic drift for full-bleed imagery — transform-only, GPU-composited. */
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+.animate-kenburns { animation: kenburns 22s ease-in-out infinite alternate; }
+
+/* Hero scroll cue: a gold segment travelling down a hairline track. */
+@keyframes scrollcue { from { transform: translateY(-100%); } to { transform: translateY(200%); } }
+.animate-scrollcue { animation: scrollcue 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee { animation: none; }
+  .animate-marquee, .animate-kenburns, .animate-scrollcue { animation: none; }
 }

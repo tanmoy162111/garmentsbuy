@@ -6,8 +6,8 @@ export function PageHero({ kicker, title, subtitle }: { kicker: string; title: s
     <section className="bg-navy pt-36 pb-20">
       <Container>
         <Kicker>{kicker}</Kicker>
-        <h1 className="mt-4 max-w-3xl text-4xl font-extrabold text-white md:text-5xl">{title}</h1>
-        {subtitle && <p className="mt-4 max-w-2xl text-lg text-white/75">{subtitle}</p>}
+        <h1 className="mt-4 max-w-3xl text-4xl font-light leading-[1.1] text-ivory md:text-6xl">{title}</h1>
+        {subtitle && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory/75">{subtitle}</p>}
       </Container>
     </section>
   );

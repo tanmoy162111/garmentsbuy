@@ -2,8 +2,9 @@ import { MediaTextModule } from "./MediaTextModule";
 import { HOME_MODULES } from "@/lib/content";
 
 export function InnovationModule() {
-  // Kicker intentionally omitted — eyebrow restraint (≤1 per 3 sections). See DESIGN.md.
-  const { kicker, ...rest } = HOME_MODULES.innovation;
+  // Eyebrow intentionally omitted — kept on the preceding Sustainability split
+  // only, to honour eyebrow restraint (no two adjacent sections labelled).
+  const { kicker, ...rest } = HOME_MODULES.supply;
   void kicker;
-  return <MediaTextModule {...rest} />;
+  return <MediaTextModule {...rest} reverse />;
 }
