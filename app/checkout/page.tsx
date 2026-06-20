@@ -5,11 +5,15 @@ import { Container } from "@/components/ui/Container";
 import { useCart } from "@/lib/cart/CartContext";
 import { splitCart, payableSubtotal, cartSubtotal } from "@/lib/cart/storage";
 import { formatPrice } from "@/components/store/PriceTag";
+import { cardPaymentsEnabled } from "@/lib/stripe-public";
 import { submitQuote, startPayment, type BuyerInfo } from "./actions";
 
 export default function CheckoutPage() {
   const { lines } = useCart();
-  const { payable, quote } = splitCart(lines);
+  const split = splitCart(lines);
+  // When card payments are off, the whole cart is treated as a quote request.
+  const payable = cardPaymentsEnabled ? split.payable : [];
+  const quote = cardPaymentsEnabled ? split.quote : lines;
   const currency = lines[0]?.currency ?? "USD";
   const [buyer, setBuyer] = useState<BuyerInfo>({ name: "", email: "", company: "", phone: "", address: "", notes: "" });
   const [error, setError] = useState<string | null>(null);

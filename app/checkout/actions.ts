@@ -63,10 +63,16 @@ async function insertOrder(
   return order.id as string;
 }
 
-/** Record a bulk quote request (no payment). */
+/**
+ * Record a quote request (no payment). When Stripe is configured, only the
+ * quote/bulk lines are submitted (payable lines go through `startPayment`).
+ * When Stripe is NOT configured, the whole cart is quoted — so the store works
+ * as a complete RFQ system until card payments are switched on.
+ */
 export async function submitQuote(buyer: BuyerInfo, lines: CartLine[]): Promise<Result> {
   if (!isSupabaseConfigured) return { ok: false, error: "Store is not configured yet." };
-  const trusted = (await trustedLines(lines)).filter(isQuote);
+  const trustedAll = await trustedLines(lines);
+  const trusted = isStripeConfigured ? trustedAll.filter(isQuote) : trustedAll;
   if (trusted.length === 0) return { ok: false, error: "No items to quote." };
   try {
     await insertOrder("quote", "quoted", buyer, trusted);

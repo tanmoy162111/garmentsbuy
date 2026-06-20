@@ -4,10 +4,14 @@ import { Container } from "@/components/ui/Container";
 import { useCart } from "@/lib/cart/CartContext";
 import { splitCart, payableSubtotal } from "@/lib/cart/storage";
 import { formatPrice } from "@/components/store/PriceTag";
+import { cardPaymentsEnabled } from "@/lib/stripe-public";
 
 export default function CartPage() {
   const { lines, setQty, remove, subtotal } = useCart();
-  const { payable, quote } = splitCart(lines);
+  const split = splitCart(lines);
+  // Without card payments, the whole cart is a quote.
+  const payable = cardPaymentsEnabled ? split.payable : [];
+  const quote = cardPaymentsEnabled ? split.quote : lines;
   const currency = lines[0]?.currency ?? "USD";
 
   if (lines.length === 0) {
